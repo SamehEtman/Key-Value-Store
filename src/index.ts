@@ -1,1 +1,0 @@
-console.log('initial commit for the kv store project')
