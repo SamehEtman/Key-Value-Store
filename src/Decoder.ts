@@ -3,8 +3,10 @@ import { Constants } from "./Constants";
 import { LogRecord } from "./types";
 
 export class Decoder {
-
   decode(buffer: Buffer): LogRecord {
+    if (buffer.length < Constants.DATA_OFFSET) {
+      throw new Error(`Buffer too small: ${buffer.length}`);
+    }
     const crc32Str = buffer.readUInt32BE(Constants.CRC_OFFSET);
 
     const dataCrc = crc32(buffer.subarray(Constants.TSTMP_OFFSET));
@@ -18,9 +20,6 @@ export class Decoder {
 
     const valueLength = buffer.readUInt32BE(Constants.VAL_SIZE_OFFSET);
 
-    if (buffer.length < Constants.DATA_OFFSET) {
-      throw new Error(`Buffer too small: ${buffer.length}`);
-    }
     if (buffer.length < Constants.DATA_OFFSET + keyLength + valueLength) {
       throw new Error("Truncated record");
     }

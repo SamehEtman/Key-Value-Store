@@ -2,14 +2,16 @@ import crc32 from "crc/crc32";
 import { Constants } from "./Constants";
 
 export class Encoder {
-
   encode(key: string, value: string): Buffer {
     const keyBuffer = Buffer.from(key, "utf-8");
     const valueBuffer = Buffer.from(value, "utf-8");
 
     const timeStamp = BigInt(Date.now());
 
-    const buffer = Buffer.alloc(20 + keyBuffer.length + valueBuffer.length);
+    const buffer = Buffer.alloc(
+      Constants.DATA_OFFSET + keyBuffer.length + valueBuffer.length
+    );
+    buffer.writeUint8(0, Constants.FLAG_OFFSET);
     buffer.writeBigUInt64BE(timeStamp, Constants.TSTMP_OFFSET);
     buffer.writeUint32BE(keyBuffer.length, Constants.KEY_SIZE_OFFSET);
 
