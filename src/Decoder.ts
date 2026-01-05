@@ -7,6 +7,7 @@ export class Decoder {
     if (buffer.length < Constants.DATA_OFFSET) {
       throw new Error(`Buffer too small: ${buffer.length}`);
     }
+    const isDeleted = Boolean(buffer.readUInt8(Constants.FLAG_OFFSET));
     const crc32Str = buffer.readUInt32BE(Constants.CRC_OFFSET);
 
     const dataCrc = crc32(buffer.subarray(Constants.TSTMP_OFFSET));
@@ -40,6 +41,7 @@ export class Decoder {
       timestamp,
       key,
       value,
+      isDeleted,
     };
   }
 }

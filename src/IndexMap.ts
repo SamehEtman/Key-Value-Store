@@ -1,16 +1,20 @@
 import { IndexEntry } from "./types";
 
 export class IndexMap {
-  constructor(private indexMap: Map<string, IndexEntry>) {}
+  indexMap: Map<string, IndexEntry>;
+  constructor(map?: Map<string, IndexEntry>) {
+    if (map) {
+      this.indexMap = map;
+    } else {
+      this.indexMap = new Map<string, IndexEntry>();
+    }
+  }
 
-  get(key: string): IndexEntry {
-    const value = this.indexMap.get(key);
-    if (!value) throw new Error("Value not found");
-    return value;
+  get(key: string): IndexEntry | undefined {
+    return this.indexMap.get(key);
   }
 
   set(key: string, entry: IndexEntry): void {
-    
     this.indexMap.set(key, entry);
   }
 

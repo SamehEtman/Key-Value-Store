@@ -1,14 +1,12 @@
+import path from "node:path";
 import { Decoder } from "./Decoder";
 import { Encoder } from "./Encoder";
+import { KVStore } from "./KVStore";
 
-const encoder = new Encoder();
 
-const buff = encoder.encode("sameh", "basdddfha");
-console.log(buff);
-
-console.log(buff.toString());
-
-const decorder = new Decoder();
-const obj = decorder.decode(buff);
-
-console.log(obj);
+const kvStore = new KVStore(path.join(__dirname,'..', 'data'))
+// kvStore.set('sameh' , 'etman')
+// kvStore.set('baba', 'elmagaal');
+kvStore.open()
+console.log(kvStore.get('sameh'))
+console.log(kvStore.get('baba'))

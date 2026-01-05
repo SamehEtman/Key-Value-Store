@@ -1,13 +1,17 @@
 import fs from "fs";
+import { IndexEntry } from "./types";
 
 export class Log {
-  constructor(private file: string) {}
+  constructor(private file: string) {
+   
+  }
 
-  append(buffer: Buffer): { offset: number; size: number } {
+  append(buffer: Buffer): IndexEntry {
     try {
       const offset = fs.existsSync(this.file) ? fs.statSync(this.file).size : 0;
       fs.appendFileSync(this.file, buffer);
-      return { offset, size: buffer.length };
+
+      return { fileId: this.file, offset, size: buffer.length };
     } catch (error) {
       throw error;
     }

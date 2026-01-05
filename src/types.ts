@@ -3,11 +3,13 @@ export type LogRecord = {
   readonly value: string;
   readonly timestamp: bigint;
   readonly crc32: number;
+  isDeleted?: boolean
+
 };
 
 export interface IndexEntry {
   fileId: string;
   offset: number;
   size: number;
-  timestamp: number;
+  timestamp?: number;
 }
